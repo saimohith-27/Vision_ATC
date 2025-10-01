@@ -4,14 +4,9 @@ import requests
 import json
 import time
 import os # Included for robust secrets retrieval checks
-from dotenv import load_dotenv # NEW: Import for loading .env file
 
-# Load environment variables from a .env file (if present).
-# This is crucial for local development where a .env file is used.
-load_dotenv()
 
 # --- Configuration ---
-# ### comment: You can change the model used here, if necessary.
 GEMINI_MODEL = "gemini-2.5-flash-preview-05-20"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent" 
 
@@ -21,12 +16,7 @@ st.set_page_config(page_title="SIH25005 Animal Breed Classifier", layout="wide")
 # The code attempts to retrieve the API key from Streamlit's secrets manager first.
 
 
-try:
-    # 1. Try to get the key from Streamlit secrets (for deployment)
-    api_key = st.secrets["GEMINI_API_KEY"]
-except (KeyError, AttributeError, FileNotFoundError):
-    # 2. If not found in secrets, try the OS environment variable (now populated by load_dotenv or system)
-    api_key = os.environ.get("GEMINI_API_KEY")
+api_key = st.secrets["GEMINI_API_KEY"]
  
 # --- Utility Functions ---
 
