@@ -19,14 +19,14 @@ API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODE
 st.set_page_config(page_title="SIH25005 Animal Breed Classifier", layout="wide")
 # --- Secure API Key Retrieval ---
 # The code attempts to retrieve the API key from Streamlit's secrets manager first.
-api_key = os.environ.get("GEMINI_API_KEY")
 
-# try:
-#     # 1. Try to get the key from Streamlit secrets (for deployment)
-#     api_key = st.secrets["GEMINI_API_KEY"]
-# except (KeyError, AttributeError, FileNotFoundError):
-#     # 2. If not found in secrets, try the OS environment variable (now populated by load_dotenv or system)
-#     api_key = os.environ.get("GEMINI_API_KEY")
+
+try:
+    # 1. Try to get the key from Streamlit secrets (for deployment)
+    api_key = st.secrets["GEMINI_API_KEY"]
+except (KeyError, AttributeError, FileNotFoundError):
+    # 2. If not found in secrets, try the OS environment variable (now populated by load_dotenv or system)
+    api_key = os.environ.get("GEMINI_API_KEY")
  
 # --- Utility Functions ---
 
